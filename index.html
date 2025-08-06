@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            padding: 0%;
+            margin: 0%;
+            box-sizing: border-box;
+            background-color: #dadada;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
+        }
+        .main{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100%;
+        }
+        .discount{
+            display:flex;
+            flex-direction: column;
+            gap: 15px;
+             button{
+             padding: 3%;
+             width:100px ;
+             margin-left: 40%;
+             background-color: rgb(206, 201, 201);
+             border: 2px solid rgb(119, 121, 121);
+
+
+            }
+        }
+        .discount input{
+            padding: 4%;
+            width: 300px;
+            height: 30px;
+            border: 1px solid #7a7777;
+            background-color: transparent;
+        
+            
+        }
+        
+    </style>
+</head>
+<body>
+    
+
+    <div class="main">
+        <div class="discount">
+                <h1>Discount Calculator</h1>
+            <input type="number" id="Price" placeholder="Enter the price for the Product">
+            <input type="number" id="Discount" placeholder="Enter the Discount offered for the Product">
+            <button onclick="Discount()">OK</button>
+
+            <h3 class="result1"></h3>
+            <h3 class="result" ></h3>
+
+        </div>
+    </div>
+
+
+
+
+</body>
+<script>
+
+function Discount(){
+
+    let Price = document.querySelector("#Price").value
+    let Discount = document.querySelector("#Discount").value
+    let result = document.querySelector(".result")
+    let result1 = document.querySelector(".result1")
+
+    result1.innerHTML = `Price Before Discount : ${Price}`
+
+    let ans = Price - ( Price * (Discount / 100))
+
+    result.innerHTML = `Price after Discount :${ans}`
+
+
+}
+
+
+</script>
+
+
+
+
+</html>
